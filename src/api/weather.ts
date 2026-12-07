@@ -1,4 +1,3 @@
-cat > src/api/weather.ts <<'EOF'
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 
@@ -34,7 +33,6 @@ type ForecastResponse = {
 
 export async function searchCity(name: string): Promise<City> {
   const url = `${GEOCODING_URL}?name=${encodeURIComponent(name.trim())}&count=1`;
-
   const response = await fetch(url);
 
   if (!response.ok) {
@@ -78,4 +76,3 @@ export async function getCurrentWeather(
     weatherCode: data.current.weather_code,
   };
 }
-EOF
