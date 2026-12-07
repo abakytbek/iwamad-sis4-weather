@@ -1,3 +1,4 @@
+cat > src/api/weather.ts <<'EOF'
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 
@@ -32,10 +33,12 @@ type ForecastResponse = {
 };
 
 export async function searchCity(name: string): Promise<City> {
-  const url = 
-  ${GEOCODING_URL}?name=${encodeURIComponent(name.trim())}&count=1; const 
-  response = await fetch(url);
-  const url = `${GEOCODING_URL}?name=${encodeURIComponent(name.trim())}&count=1`;    throw new Error(`Geocoding request failed: ${response.status}`);
+  const url = `${GEOCODING_URL}?name=${encodeURIComponent(name.trim())}&count=1`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Geocoding request failed: ${response.status}`);
   }
 
   const data: GeocodingResponse = await response.json();
@@ -58,7 +61,7 @@ export async function getCurrentWeather(
   longitude: number,
 ): Promise<CurrentWeather> {
   const url =
-    ${FORECAST_URL}?latitude=${latitude}&longitude=${longitude} +
+    `${FORECAST_URL}?latitude=${latitude}&longitude=${longitude}` +
     '&current=temperature_2m,relative_humidity_2m,weather_code';
 
   const response = await fetch(url);
@@ -75,3 +78,4 @@ export async function getCurrentWeather(
     weatherCode: data.current.weather_code,
   };
 }
+EOF
