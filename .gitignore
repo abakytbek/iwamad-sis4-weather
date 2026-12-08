@@ -2,6 +2,8 @@
 
 # dependencies
 node_modules/
+# web export: keep the bundled expo-router icons for GitHub Pages
+!/docs/assets/node_modules/
 
 # Expo
 .expo/
