@@ -11,6 +11,8 @@ import { useRouter } from 'expo-router';
 
 import { useTheme } from '../src/theme';
 
+import { RecentList } from '../src/components/RecentList';
+
 export default function HomeScreen() {
   const router = useRouter();
   const theme = useTheme();
@@ -25,7 +27,16 @@ export default function HomeScreen() {
       setError('Please enter a city name.');
       return;
     }
+    setError('');
 
+    router.push({
+      pathname: '/weather/[city]',
+      params: { city: name },
+    });
+  }
+
+  function handleRecentSearch(name: string) {
+    setCity(name);
     setError('');
 
     router.push({
@@ -139,6 +150,8 @@ export default function HomeScreen() {
             Search
           </Text>
         </Pressable>
+        <RecentList onSelect={handleRecentSearch} />
+
       </View>
     </SafeAreaView>
   );
