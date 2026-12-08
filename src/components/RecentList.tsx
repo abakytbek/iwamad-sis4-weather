@@ -13,7 +13,7 @@ export function RecentList({ onSelect }: Props) {
   if (recent.length === 0) return null;
 
   return (
-    <View style={styles.container}>
+    <View style={{ marginTop: theme.spacing.large, gap: theme.spacing.small }}>
       <Text
         accessibilityRole="header"
         style={[
@@ -28,10 +28,11 @@ export function RecentList({ onSelect }: Props) {
         Recent searches
       </Text>
       <Text
-        style={[
-          styles.hint,
-          { color: theme.colors.muted, fontSize: theme.fontSizes.small, fontFamily: theme.fontFamily },
-        ]}
+        style={{
+          color: theme.colors.muted,
+          fontSize: theme.fontSizes.small,
+          fontFamily: theme.fontFamily,
+        }}
       >
         Tap a city to search again, long-press to remove it.
       </Text>
@@ -46,7 +47,10 @@ export function RecentList({ onSelect }: Props) {
           style={({ pressed }) => [
             styles.item,
             {
-              backgroundColor: theme.colors.card,
+              paddingVertical: theme.spacing.medium,
+              paddingHorizontal: theme.spacing.medium,
+              borderRadius: theme.radius,
+              backgroundColor: theme.colors.surface,
               borderColor: theme.colors.border,
               opacity: pressed ? 0.6 : 1,
             },
@@ -68,20 +72,10 @@ export function RecentList({ onSelect }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    marginTop: 24,
-    gap: 8,
-  },
   heading: {
     fontWeight: '600',
   },
-  hint: {
-    marginBottom: 4,
-  },
   item: {
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 10,
     borderWidth: StyleSheet.hairlineWidth,
   },
 });
