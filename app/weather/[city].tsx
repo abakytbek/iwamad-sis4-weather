@@ -18,9 +18,13 @@ import { useCityWeather } from '../../src/api/useWeather';
 import { describeWeather } from '../../src/lib/describeWeather';
 import { useTheme } from '../../src/theme';
 
+import { useEffect } from 'react';
+import { useRecentSearches } from '../../src/storage/RecentSearchesContext';
+
 export default function WeatherScreen() {
   const router = useRouter();
   const theme = useTheme();
+  const { add } = useRecentSearches();
   const { city } = useLocalSearchParams<{ city: string }>();
 
   const {
@@ -31,6 +35,12 @@ export default function WeatherScreen() {
     refetch,
     isRefetching,
   } = useCityWeather(city ?? '');
+
+  useEffect(() => {
+  if (data) {
+    add(data.city.name);
+  }
+}, [data, add]);
 
   const styles = StyleSheet.create({
     container: {
